@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supply Chain Scan: 20260429-160729-supply-chain</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
+  <style>
+/* Deep Review — canonical stylesheet
+ * Inlined into each generated HTML file by the beautify-review skill.
+ * Edit this file to change the look of all future reviews.
+ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  color: #1f2937;
+  background: #f8f9fb;
+  margin: 0;
+  padding: 2rem 1rem;
+}
+main { max-width: 900px; margin: 0 auto; }
+h1 { font-size: 1.6rem; margin-bottom: 0.5rem; color: #111827; }
+h2 { font-size: 1.35rem; margin-top: 2.5rem; margin-bottom: 1rem; color: #111827; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.4rem; }
+h3 { font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.8rem; }
+hr { border: none; border-top: 2px solid #e5e7eb; margin: 2rem 0; }
+a { color: #2563eb; text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, Consolas, monospace; font-size: 0.85em; background: #f3f4f6; padding: 0.15em 0.35em; border-radius: 4px; }
+
+/* Code blocks — override Prism defaults */
+pre { margin: 0 !important; border-radius: 0 0 8px 8px !important; }
+pre[class*="language-"] { font-size: 0.78rem; line-height: 1.3; }
+pre code { background: none; padding: 0; }
+
+/* Report metadata table */
+.meta-table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
+.meta-table td { padding: 0.35rem 0.6rem; border: 1px solid #e5e7eb; vertical-align: top; }
+.meta-table td:first-child { font-weight: 600; width: 140px; background: #f9fafb; white-space: nowrap; }
+
+/* Cards — every section and finding lives in a card */
+.card { border-radius: 10px; padding: 1.2rem 1.4rem; margin-bottom: 1.2rem; }
+.card-neutral { background: #f1f3f5; border: 1px solid #d5d9e0; }
+.card-critical { background: #ffeef0; border: 1px solid #f5c6cb; }
+.card-important { background: #fff0e0; border: 1px solid #f5d9a8; }
+.card-suggestion { background: #f0f6ff; border: 1px solid #c7d9f5; }
+.card-design { background: #f0faf4; border: 1px solid #b7e4c7; }
+
+/* Severity section headings — colored to match their cards */
+.section-critical { color: #9b1c1c; }
+.section-important { color: #92400e; }
+.section-suggestion { color: #1e40af; }
+.section-design { color: #065f46; }
+
+/* Agent attribution pills */
+.pill { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 0.15em 0.55em; border-radius: 999px; margin-right: 0.3em; vertical-align: middle; letter-spacing: 0.01em; }
+.pill-claude { background: #e9d5ff; color: #6b21a8; }
+.pill-codex { background: #d1fae5; color: #065f46; }
+.pill-gemini { background: #ffe4e6; color: #9f1239; }
+
+/* Finding titles */
+.finding-title { font-weight: 700; font-size: 1rem; margin-bottom: 0.6rem; line-height: 1.4; }
+.finding-num { font-weight: 800; }
+
+/* Code file header — dark bar above each source code block.
+ * The filename is a GitHub permalink to the displayed line range.
+ * Text color is light gray (#adbac7) for the bar, green (#7ee787)
+ * for the hyperlink — matching GitHub's dark-mode file header. */
+.code-file-header { background: #2d333b; color: #adbac7; font-family: "SF Mono", "Fira Code", Menlo, Consolas, monospace; font-size: 0.75rem; padding: 0.4rem 0.9rem; border-radius: 8px 8px 0 0; margin-top: 0.8rem; }
+.code-file-header a { color: #7ee787; }
+.code-file-header a:hover { text-decoration: underline; }
+
+/* Line numbers (CSS counters) and line highlighting */
+.code-line { display: block; }
+.code-line::before {
+  content: counter(line);
+  counter-increment: line;
+  display: inline-block;
+  width: 3em;
+  margin-right: 0.8em;
+  padding-right: 0.5em;
+  text-align: right;
+  color: #636e7b;
+  border-right: 1px solid #3d4556;
+  user-select: none;
+}
+.line-hl { background: rgba(255, 199, 0, 0.18); }
+
+/* Pilcrow anchor links — hidden until parent is hovered */
+.pilcrow { color: #d1d5db; text-decoration: none; font-weight: 400; margin-left: 0.4em; opacity: 0; transition: opacity 0.15s; }
+h2:hover .pilcrow, h3:hover .pilcrow, .finding-title:hover .pilcrow { opacity: 1; }
+.pilcrow:hover { color: #6b7280; text-decoration: none; }
+
+/* Fix label */
+.fix-label { font-weight: 700; }
+
+/* Agent retro summary table */
+.retro-table { width: 100%; border-collapse: collapse; margin-top: 0.8rem; font-size: 0.9rem; table-layout: fixed; }
+.retro-table th, .retro-table td { padding: 0.45rem 0.7rem; border: 1px solid #e5e7eb; text-align: left; }
+.retro-table th { background: #f3f4f6; font-weight: 600; }
+.retro-table tr:nth-child(even) { background: #f9fafb; }
+
+/* Supply-chain Summary table — first column gets breathing room,
+ * numeric middle columns center, header keeps its label on one line. */
+.summary-table { width: 100%; border-collapse: collapse; margin: 0.4rem 0 0.8rem; font-size: 0.92rem; }
+.summary-table th, .summary-table td {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #d5d9e0;
+  vertical-align: top;
+  text-align: left;
+}
+.summary-table th { background: rgba(255, 255, 255, 0.65); font-weight: 600; white-space: nowrap; }
+.summary-table td:first-child { min-width: 11rem; white-space: nowrap; }
+.summary-table th:not(:first-child):not(:last-child),
+.summary-table td:not(:first-child):not(:last-child) { text-align: center; }
+
+/* Lists and paragraphs inside cards */
+.card ul, .card ol { margin: 0.4rem 0; padding-left: 1.5rem; }
+.card li { margin-bottom: 0.3rem; }
+.card p { margin: 0.5rem 0; }
+.card p:first-child { margin-top: 0; }
+
+/* Supply-chain issue rows — used by issueList for bullets that
+ * uniformly start with a `file:line` reference. The location renders
+ * in a dark bar above the description so the eye picks up the path
+ * separately from the prose. */
+.issue-list { margin: 0.6rem 0; }
+.issue-row {
+  margin-bottom: 0.7rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.55);
+}
+.issue-loc {
+  background: #2d333b;
+  color: #adbac7;
+  padding: 0.3rem 0.7rem;
+  font-family: "SF Mono", "Fira Code", Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+}
+.issue-loc a { color: #7ee787; text-decoration: none; }
+.issue-loc a:hover { text-decoration: underline; }
+.issue-loc code { background: none; padding: 0; color: inherit; font-size: 1em; }
+.issue-desc { padding: 0.55rem 0.8rem; }
+.issue-desc code { font-size: 0.85em; }
+
+/* Verdict highlight in metadata table */
+.verdict { font-weight: 700; }
+
+/* GitHub reference tooltips — shown on hover for #N links */
+.gh-tooltip {
+  position: absolute;
+  background: #1f2328;
+  color: #e6edf3;
+  padding: 0.55em 0.75em;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  max-width: 380px;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.28);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.gh-tooltip-state {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.15em 0.5em;
+  border-radius: 999px;
+  margin-right: 0.4em;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+.gh-state-open { background: #238636; color: #fff; }
+.gh-state-closed { background: #848d97; color: #fff; }
+.gh-state-merged { background: #8957e5; color: #fff; }
+.gh-tooltip-title { vertical-align: baseline; }
+
+/* Mobile */
+@media (max-width: 640px) {
+  body { padding: 1rem 0.5rem; }
+  .card { padding: 0.9rem 1rem; }
+  pre code { font-size: 0.72rem; }
+}
+
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Supply Chain Scan: 20260429-160729-supply-chain</h1>
+
+    <table class="meta-table">
+      <tr><td>Date</td><td>2026-04-29 16:07</td></tr>
+      <tr><td>Repo</td><td><a href="https://github.com/rancher/rancher">rancher/rancher</a></td></tr>
+      <tr><td>Branch</td><td><code>main</code> @ <a href="https://github.com/rancher/rancher/commit/4ae6ee5ee"><code>4ae6ee5ee</code></a></td></tr>
+      <tr><td>Kind</td><td>Supply chain scan</td></tr>
+      <tr><td>Verdict</td><td><span class="verdict">Many open issues</span> &mdash; Go modules and GitHub Actions are well-pinned, but Dockerfiles and test scripts pull binaries and shell installers without digest verification, and several scripts pipe remote installers straight into <code>bash</code>.</td></tr>
+    </table>
+
+    <hr>
+
+    <hr>
+    <h2 id="summary">Summary <a href="#summary" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <table class="summary-table">
+      <thead><tr><th>Ecosystem</th><th>Items</th><th>Pinned</th><th>Open issues</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#go-modules-8-8">Go modules</a></td><td>8 modules</td><td>8 with <code>go.sum</code></td><td>0</td><td>Renovate ✓</td></tr>
+        <tr><td><a href="#node-tests-testdata-uiext-plugin-package-json">Node</a></td><td>1 <code>package.json</code></td><td>n/a (no deps)</td><td>1 advisory</td><td>Renovate ✓</td></tr>
+        <tr><td>Python (pip)</td><td>3 <code>requirements*.txt</code></td><td>0/53 lines hashed</td><td>53 unhashed lines</td><td>Renovate ✓</td></tr>
+        <tr><td>GitHub Actions <code>uses:</code></td><td>220 references</td><td>147 SHA-pinned, 73 local/docker</td><td>0</td><td>Renovate ✓</td></tr>
+        <tr><td>Workflow token permissions</td><td>51 declarations</td><td>—</td><td>1 missing block, 37 sensitive-write</td><td>—</td></tr>
+        <tr><td><a href="#container-images-that-are-digest-pinned">Container images</a></td><td>13 Dockerfile FROMs + 31 k8s manifests</td><td>9 digest-pinned</td><td>35 unpinned</td><td>—</td></tr>
+        <tr><td>Generic managers</td><td>21 Jenkins, 2 rancher-fleet</td><td>—</td><td>0</td><td>advisory only</td></tr>
+        <tr><td><a href="#inline-downloads-with-verifiers">Inline downloads</a></td><td>46 candidate URLs</td><td>11 verifier ✓</td><td>35 verifier ✗</td><td>—</td></tr>
+        <tr><td><a href="#run-from-network-commands-without-a-verified-pin">Run-from-network commands</a></td><td>5</td><td>—</td><td>5</td><td>—</td></tr>
+        <tr><td>Git clones from scripts</td><td>7 sites</td><td>—</td><td>7 (non-SHA refs)</td><td>—</td></tr>
+        <tr><td>Tool-mediated archive installs</td><td>2 sites</td><td>1 verifier ✓</td><td>1 verifier ✗</td><td>—</td></tr>
+        <tr><td>Self-fetch (own remote, moving ref)</td><td>4 URLs</td><td>—</td><td>4 (2 false-positive labels)</td><td>—</td></tr>
+        <tr><td><a href="#insecure-transport-advisory">Insecure transport</a></td><td>6 sites</td><td>—</td><td>6 advisory</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <hr>
+    <h2 id="pinned-dependencies" class="section-design">Pinned dependencies <a href="#pinned-dependencies" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-design">
+    <h3 id="go-modules-8-8">Go modules — 8/8 <a href="#go-modules-8-8" class="pilcrow">&#182;</a></h3>
+    <p>All eight Go modules ship a committed <code>go.sum</code>. The workspace itself does not declare a <code>go.work</code>, so each module&#39;s lockfile fully covers its imports. <code>replace</code> directives exist in <code>go.mod</code>, <code>gotools/controller-gen/go.mod</code>, <code>hack/airgap/go.mod</code>, and <code>pkg/apis/go.mod</code>; the <code>controller-gen</code> fork is pinned at a tagged version (<code>golang.org/x/net v0.38.0</code>) for CVE patches.</p>
+    </div>
+    <div class="card card-design">
+    <h3 id="github-actions-147-147-active-references-sha-pinned">GitHub Actions — 147/147 active references SHA-pinned <a href="#github-actions-147-147-active-references-sha-pinned" class="pilcrow">&#182;</a></h3>
+    <p>220 total <code>uses:</code> references; 73 are local (<code>uses: ./...</code>) or <code>docker://...</code>. Every remote reference ends in a 40-hex SHA — Rancher&#39;s CI is a model citizen here.</p>
+    </div>
+    <div class="card card-design">
+    <h3 id="container-images-that-are-digest-pinned">Container images that *are* digest-pinned <a href="#container-images-that-are-digest-pinned" class="pilcrow">&#182;</a></h3>
+    <p>Inside <code>chart/</code>, <code>pkg/</code>, and <code>package/</code> 9 Kubernetes-manifest images carry <code>@sha256:...</code> digests. The bulk of the unpinned set is in <code>tests/validation/...</code> test fixtures.</p>
+    </div>
+    <div class="card card-design">
+    <h3 id="inline-downloads-with-verifiers">Inline downloads with verifiers <a href="#inline-downloads-with-verifiers" class="pilcrow">&#182;</a></h3>
+    <p>11 download sites in <code>package/Dockerfile</code>, <code>package/Dockerfile.installer</code>, and <code>.github/workflows/integration-tests.yml</code> follow the rancher pattern of stored <code>*_CHECKSUM_*</code> / <code>*_HASH_*</code> ENV vars verified with <code>sha256sum -c</code> immediately after the curl/wget. Examples:</p>
+    <div class="issue-list">
+      <div class="issue-row">
+        <div class="issue-loc"><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/package/Dockerfile#L120"><code>package/Dockerfile:120</code></a></div>
+        <div class="issue-desc">tini, per-arch <code>${TINI_CHECKSUM_*}</code> constants verified before extract.</div>
+      </div>
+      <div class="issue-row">
+        <div class="issue-loc"><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/package/Dockerfile#L242"><code>package/Dockerfile:242</code></a></div>
+        <div class="issue-desc">rancher-machine + linode driver, both verified.</div>
+      </div>
+      <div class="issue-row">
+        <div class="issue-loc"><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/package/Dockerfile#L268"><code>package/Dockerfile:268</code></a></div>
+        <div class="issue-desc">harvester driver, verified.</div>
+      </div>
+      <div class="issue-row">
+        <div class="issue-loc"><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/package/Dockerfile#L325"><code>package/Dockerfile:325</code></a></div>
+        <div class="issue-desc">etcdctl, verified.</div>
+      </div>
+      <div class="issue-row">
+        <div class="issue-loc"><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/package/Dockerfile#L361"><code>package/Dockerfile:361</code></a></div>
+        <div class="issue-desc">UI bundle / system-agent / wins / csi-proxy, all verified per-binary inside one giant <code>RUN</code>.</div>
+      </div>
+      <div class="issue-row">
+        <div class="issue-loc"><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/package/Dockerfile#L557"><code>package/Dockerfile:557</code></a></div>
+        <div class="issue-desc">kubectl, verified.</div>
+      </div>
+      <div class="issue-row">
+        <div class="issue-loc"><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/package/Dockerfile.installer#L20"><code>package/Dockerfile.installer:20</code></a></div>
+        <div class="issue-desc">helm, verified.</div>
+      </div>
+      <div class="issue-row">
+        <div class="issue-loc"><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/package/Dockerfile.installer#L40"><code>package/Dockerfile.installer:40</code></a></div>
+        <div class="issue-desc">yq, verified.</div>
+      </div>
+      <div class="issue-row">
+        <div class="issue-loc"><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/.github/workflows/integration-tests.yml#L77"><code>.github/workflows/integration-tests.yml:77</code></a></div>
+        <div class="issue-desc">k3d, verified via <code>${K3D_BIN_HASH_AMD64}</code> + <code>shasum -a 256 --check</code>.</div>
+      </div>
+    </div>
+    <p>This pattern works — keep it as the template when fixing the unverified sites in the next section.</p>
+    </div>
+    <hr>
+    <h2 id="open-issues" class="section-critical">Open issues <a href="#open-issues" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-critical">
+    <h3 id="top-tier-curl-bash-and-apply-from-a-moving-ref">Top tier — `curl | bash` (and apply) from a moving ref <a href="#top-tier-curl-bash-and-apply-from-a-moving-ref" class="pilcrow">&#182;</a></h3>
+    <ul>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/Dockerfile.runtime#L47-L48"><code>Dockerfile.runtime:47-48</code></a> — <code>curl -s https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | TAG=${K3D_VERSION} bash</code>. Pulls the k3d installer from <code>main</code> and pipes it to bash inside the runtime image build. Whoever has push access to <code>k3d-io/k3d</code>&#39;s <code>main</code> branch controls the bytes that run with root. Pin to a specific commit SHA (or download the script, verify a stored sha256, then execute).</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/Dockerfile.runtime#L52-L53"><code>Dockerfile.runtime:52-53</code></a> — <code>curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s &quot;${GOLANGCI_LINT}&quot;</code>. Same threat model against <code>golangci/golangci-lint</code>&#39;s <code>master</code>. Note the version flag pins the binary version the script will install, but the script itself is whatever currently sits at <code>master/install.sh</code>.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/tests/scripts/custodian/Dockerfile#L38"><code>tests/scripts/custodian/Dockerfile:38</code></a> — <code>RUN curl -sL https://aka.ms/InstallAzureCLIDeb | bash</code>. Microsoft-hosted, but the <code>aka.ms</code> short-link follows a moving target.</li>
+      <li><code>tests/validation/tests/v3_api/resource/terraform/k3s/master/install_k3s_master.sh:89,95</code> — <code>curl -sfL https://get.k3s.io | sh -s - server …</code>. The k3s installer over a moving URL.</li>
+      <li><code>tests/validation/tests/v3_api/resource/terraform/k3s/worker/join_k3s_agent.sh:38,44</code> — same <code>curl https://get.k3s.io | sh</code> pattern for agents.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/tests/validation/tests/v3_api/resource/terraform/rke2/master/install_rke2_master.sh#L64"><code>tests/validation/tests/v3_api/resource/terraform/rke2/master/install_rke2_master.sh:64</code></a> — <code>curl -sfL https://get.rke2.io | sh -</code>.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/tests/validation/tests/v3_api/resource/terraform/rke2/master/join_rke2_master.sh#L65"><code>tests/validation/tests/v3_api/resource/terraform/rke2/master/join_rke2_master.sh:65</code></a> — same for the join script.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/cleanup/binding-clean.sh#L41"><code>cleanup/binding-clean.sh:41</code></a> — <code>curl --insecure -sfL $yaml_url | … | kubectl apply -f -</code>, where <code>$yaml_url</code> is fixed at line 9 to the <code>main</code> branch of <code>rancher/rancher</code>. Compounds the moving-ref problem with <code>--insecure</code> (no TLS verification of <code>raw.githubusercontent.com</code>). At minimum, drop <code>--insecure</code>; better, vendor the manifest into the repo and apply locally.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/cleanup/user-cluster.sh#L62"><code>cleanup/user-cluster.sh:62</code></a> — same <code>curl --insecure | kubectl apply</code> pattern as the binding-clean script.</li>
+    </ul>
+    </div>
+    <div class="card card-critical">
+    <h3 id="self-fetch-from-a-moving-ref">Self-fetch from a moving ref <a href="#self-fetch-from-a-moving-ref" class="pilcrow">&#182;</a></h3>
+    <ul>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/cleanup/binding-clean.sh#L9"><code>cleanup/binding-clean.sh:9</code></a> — <code>yaml_url=https://raw.githubusercontent.com/rancher/rancher/main/cleanup/binding-clean.yaml</code>. The script that ships in the repo fetches its own sibling YAML from <code>main</code> instead of using the local file. Fix: replace with <code>$(dirname &quot;$0&quot;)/binding-clean.yaml</code>.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/scripts/print-tags.sh#L10"><code>scripts/print-tags.sh:10</code></a> — <code>curl https://raw.githubusercontent.com/rancher/rancher/$tag/server/Dockerfile</code>. Developer-facing informational script (default <code>$tag=master</code>); the fetched content is parsed, not executed, so the blast radius is limited to misleading version output. Fix is still to make <code>$tag</code> mandatory or default to a release tag.</li>
+      <li><code>package/Dockerfile:530, 589</code> — <code>io.artifacthub.package.readme-url</code> LABELs reference <code>https://raw.githubusercontent.com/rancher/rancher/${VERSION}/README.md</code>. These are metadata strings the build never executes; surface as advisory only and consider replacing <code>${VERSION}</code> with the build&#39;s git SHA so artifacthub.io always renders the README that shipped with the image.</li>
+    </ul>
+    </div>
+    <div class="card card-critical">
+    <h3 id="inline-downloads-version-pinned-but-no-digest-verification">Inline downloads — version-pinned but no digest verification <a href="#inline-downloads-version-pinned-but-no-digest-verification" class="pilcrow">&#182;</a></h3>
+    <p>The fixed-pattern remediation is the same for every bullet: declare a <code>${X_CHECKSUM_&lt;arch&gt;}</code> ENV constant adjacent to <code>${X_VERSION}</code>, then <code>printf &quot;%s  %s\n&quot; &quot;$X_CHECKSUM&quot; &quot;$dst&quot; | sha256sum -c -</code> after the curl/wget. The pattern is already in use in <code>package/Dockerfile</code>.</p>
+    <p>Build-path downloads (image build / CI build):</p>
+    <ul>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/Dockerfile.runtime#L46"><code>Dockerfile.runtime:46</code></a> — <code>curl -sLf https://github.com/rancher/machine/releases/download/${CATTLE_MACHINE_VERSION}/rancher-machine-${ARCH}.tar.gz | tar xvzf -</code>. <a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/package/Dockerfile#L242"><code>package/Dockerfile:242</code></a> already verifies this same file with <code>${CATTLE_MACHINE_CHECKSUM_&lt;arch&gt;}</code>; reuse those constants here.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/Dockerfile.runtime#L100"><code>Dockerfile.runtime:100</code></a> — <code>curl -sLf https://github.com/k3s-io/k3s/releases/download/${CATTLE_K3S_VERSION}/k3s-images.txt</code>. Plain text, but still unauthenticated.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/.github/actions/images-files/generate/action.yml#L22"><code>.github/actions/images-files/generate/action.yml:22</code></a> — <code>curl -sLf https://releases.rancher.com/kontainer-driver-metadata/${CATTLE_KDM_BRANCH}/data.json</code>. Note <code>CATTLE_KDM_BRANCH</code> itself is a floating ref (<code>dev-v2.15</code>), so even a stored digest would need bumping with each release.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/.github/workflows/integration-tests.yml#L98"><code>.github/workflows/integration-tests.yml:98</code></a> — same KDM <code>data.json</code> fetch.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/dev-scripts/quick#L25"><code>dev-scripts/quick:25</code></a> — KDM <code>data.json</code>, dev-only.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/package/Dockerfile#L106"><code>package/Dockerfile:106</code></a> — KDM <code>data.json</code> baked into the agent image.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/scripts/build-server#L30"><code>scripts/build-server:30</code></a>, <a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/scripts/check-origins#L6"><code>scripts/check-origins:6</code></a> — KDM <code>data.json</code> again.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/scripts/chart/copy#L26"><code>scripts/chart/copy:26</code></a>, <a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/scripts/chart/index#L18"><code>scripts/chart/index:18</code></a> — <code>curl ... releases.rancher.com/...</code> for chart tarballs / <code>index.yaml</code>.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/scripts/generate-linux-digests.sh#L16"><code>scripts/generate-linux-digests.sh:16</code></a> — <code>wget $IMAGES_URL</code> with no checksum (this script <em>generates</em> digests for downstream use, but doesn&#39;t verify the file it ingests).</li>
+    </ul>
+    <p>Test-path downloads (validation suite, not on the production payload path):</p>
+    <ul>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/scripts/gha/tests#L70-L72"><code>scripts/gha/tests:70-72</code></a>, <a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/scripts/test#L82-L84"><code>scripts/test:82-84</code></a>, <a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/scripts/provisioning-tests#L148-L150"><code>scripts/provisioning-tests:148-150</code></a> — three downloads each of <code>rancher-system-agent-{amd64,arm64}</code> + <code>system-agent-uninstall.sh</code>. The <a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/package/Dockerfile#L361"><code>package/Dockerfile:361</code></a> build verifies these same binaries with <code>${CATTLE_SYSTEM_AGENT_CHECKSUM_*}</code> — reuse those constants in the test scripts.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/tests/scripts/prime/compare-registry.sh#L28"><code>tests/scripts/prime/compare-registry.sh:28</code></a>, <a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/tests/scripts/privateregistry/populate-ecr.sh#L27-L28"><code>tests/scripts/privateregistry/populate-ecr.sh:27-28</code></a> — fetch <code>rancher-images.txt</code> and <code>rancher-save-images.sh</code> from the rancher releases page without a digest.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/tests/scripts/shepherd/update-gomod-shepherd.sh#L33"><code>tests/scripts/shepherd/update-gomod-shepherd.sh:33</code></a> — <code>curl -s https://proxy.golang.org/...</code> to look up a pseudo-version. Output is parsed, not executed; advisory.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/tests/validation/Dockerfile.rke#L10"><code>tests/validation/Dockerfile.rke:10</code></a> — <code>wget https://github.com/rancher/rke/releases/download/$RKE_VERSION/rke_linux-amd64</code> and <code>wget https://dl.k8s.io/${KUBECTL_VERSION}/bin/linux/amd64/kubectl</code>. Test image, both binaries unverified.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/tests/validation/Dockerfile.v3api#L19"><code>tests/validation/Dockerfile.v3api:19</code></a> — same Dockerfile downloads kubectl, rke, rancher CLI, helm, terraform, sonobuoy, awscli without a single checksum check. Easy win: copy the <code>package/Dockerfile</code> pattern across.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/tests/validation/tests/v3_api/resource/terraform/scripts/optional_write_files.sh#L16"><code>tests/validation/tests/v3_api/resource/terraform/scripts/optional_write_files.sh:16</code></a> — <code>curl -s &quot;$raw_data&quot; -o &quot;$file_location&quot;</code>. Variable URL; whatever it points at is written to disk.</li>
+    </ul>
+    </div>
+    <div class="card card-critical">
+    <h3 id="run-from-network-commands-without-a-verified-pin">Run-from-network commands without a verified pin <a href="#run-from-network-commands-without-a-verified-pin" class="pilcrow">&#182;</a></h3>
+    <ul>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/.github/workflows/go-get.yml#L70"><code>.github/workflows/go-get.yml:70</code></a> — <code>go install sigs.k8s.io/controller-tools/cmd/controller-gen@v0.12.0</code>. Concrete version, fetched through the Go module proxy → pinned. Drop from open issues.</li>
+      <li><code>.github/workflows/promote-to-stable.yml:32, 34</code> — <code>skopeo copy &quot;docker://${REGISTRY}/${IMAGE}:${TAG}&quot; ...</code>. Floating tag; the whole point of the promote-to-stable job is to copy whatever bytes currently live behind the source tag, so this is the desired behaviour. Surface as advisory: ensure the source registry is itself integrity-controlled.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/.github/workflows/provisioning-tests.yml#L127"><code>.github/workflows/provisioning-tests.yml:127</code></a> — <code>go run github.com/jstemmer/go-junit-report/v2@latest</code>. Floating ref. Pin to a concrete version.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/tests/controllers/run_controller_tests.sh#L5"><code>tests/controllers/run_controller_tests.sh:5</code></a> — <code>go install sigs.k8s.io/controller-runtime/tools/setup-envtest@latest</code>. Floating ref. Pin to a concrete version.</li>
+    </ul>
+    </div>
+    <div class="card card-critical">
+    <h3 id="git-clones-from-build-install-scripts-non-sha-refs">Git clones from build/install scripts (non-SHA refs) <a href="#git-clones-from-build-install-scripts-non-sha-refs" class="pilcrow">&#182;</a></h3>
+    <p>The chart cloning pattern repeats four times: <code>git clone --branch $CHART_DEFAULT_BRANCH --depth 1 https://git.rancher.io/charts ...</code>. The branch is settable from outside the build (<code>ARG CHART_DEFAULT_BRANCH</code>), so a build-time arg can pivot to a different ref, and the <code>--depth 1</code> makes after-the-fact pinning awkward.</p>
+    <div class="issue-list">
+      <div class="issue-row">
+        <div class="issue-loc"><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/package/Dockerfile#L84"><code>package/Dockerfile:84</code></a></div>
+        <div class="issue-desc"><code>https://git.rancher.io/charts</code>, <code>--branch $CHART_DEFAULT_BRANCH</code>.</div>
+      </div>
+      <div class="issue-row">
+        <div class="issue-loc"><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/package/Dockerfile#L92"><code>package/Dockerfile:92</code></a></div>
+        <div class="issue-desc"><code>https://git.rancher.io/partner-charts</code>, <code>--branch $PARTNER_CHART_DEFAULT_BRANCH</code>.</div>
+      </div>
+      <div class="issue-row">
+        <div class="issue-loc"><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/package/Dockerfile#L101"><code>package/Dockerfile:101</code></a></div>
+        <div class="issue-desc"><code>https://git.rancher.io/rke2-charts</code>, <code>--branch $RKE2_CHART_DEFAULT_BRANCH</code>.</div>
+      </div>
+      <div class="issue-row">
+        <div class="issue-loc"><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/scripts/check-origins#L22"><code>scripts/check-origins:22</code></a></div>
+        <div class="issue-desc"><code>https://github.com/rancher/charts</code>, <code>--branch $CHART_DEFAULT_BRANCH</code>.</div>
+      </div>
+      <div class="issue-row">
+        <div class="issue-loc"><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/scripts/create-components-images-files.sh#L21"><code>scripts/create-components-images-files.sh:21</code></a></div>
+        <div class="issue-desc"><code>https://github.com/rancher/charts</code>, <code>--branch $CHART_DEFAULT_BRANCH</code>.</div>
+      </div>
+      <div class="issue-row">
+        <div class="issue-loc"><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/scripts/create-components-images-files.sh#L28"><code>scripts/create-components-images-files.sh:28</code></a></div>
+        <div class="issue-desc"><code>https://github.com/rancher/charts-small-fork</code>, <code>--branch main</code>.</div>
+      </div>
+      <div class="issue-row">
+        <div class="issue-loc"><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/scripts/package#L70"><code>scripts/package:70</code></a></div>
+        <div class="issue-desc"><code>https://github.com/rancher/charts</code>, <code>--branch $CHART_DEFAULT_BRANCH</code>.</div>
+      </div>
+    </div>
+    <p>Resolve <code>$CHART_DEFAULT_BRANCH</code> to a 40-hex SHA at build time (e.g. via <code>git ls-remote ... refs/heads/&lt;branch&gt; | cut -f1</code> recorded in the build manifest), then pass that SHA in via <code>--git-args</code> and add a post-clone <code>git checkout &lt;SHA&gt;</code>.</p>
+    </div>
+    <div class="card card-critical">
+    <h3 id="tool-mediated-archive-install">Tool-mediated archive install <a href="#tool-mediated-archive-install" class="pilcrow">&#182;</a></h3>
+    <div class="issue-list">
+      <div class="issue-row">
+        <div class="issue-loc"><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/tests/validation/Dockerfile.v3api#L19"><code>tests/validation/Dockerfile.v3api:19</code></a></div>
+        <div class="issue-desc"><code>wget https://releases.hashicorp.com/terraform/$TERRAFORM_VERSION/terraform_..._linux_amd64.zip</code> followed by <code>unzip ... &amp;&amp; mv terraform /usr/local/bin</code>. No checksum file fetched alongside. HashiCorp publishes <code>terraform_..._SHA256SUMS</code> and <code>..._SHA256SUMS.sig</code> next to the zip — fetch those, verify the GPG signature, then <code>sha256sum -c</code>. (Same fix applies to the kubectl, rke, sonobuoy, awscli downloads in the same <code>RUN</code>.)</div>
+      </div>
+    </div>
+    </div>
+    <div class="card card-critical">
+    <h3 id="container-images-without-sha256-digest">Container images without `@sha256:` digest <a href="#container-images-without-sha256-digest" class="pilcrow">&#182;</a></h3>
+    <p>Production-path Dockerfiles (the rancher and rancher-agent images):</p>
+    <div class="issue-list">
+      <div class="issue-row">
+        <div class="issue-loc"><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/Dockerfile.runtime#L25"><code>Dockerfile.runtime:25</code></a></div>
+        <div class="issue-desc"><code>registry.suse.com/bci/golang:1.25</code> (build-time toolchain; reused via image cache).</div>
+      </div>
+      <div class="issue-row">
+        <div class="issue-loc"><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/package/Dockerfile#L34"><code>package/Dockerfile:34</code></a></div>
+        <div class="issue-desc"><code>registry.suse.com/bci/bci-micro:15.7</code>.</div>
+      </div>
+      <div class="issue-row">
+        <div class="issue-loc"><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/package/Dockerfile#L39"><code>package/Dockerfile:39</code></a></div>
+        <div class="issue-desc"><code>registry.suse.com/bci/bci-base:15.7</code>.</div>
+      </div>
+      <div class="issue-row">
+        <div class="issue-loc"><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/package/Dockerfile#L71"><code>package/Dockerfile:71</code></a></div>
+        <div class="issue-desc"><code>registry.suse.com/bci/golang:1.25</code>.</div>
+      </div>
+      <div class="issue-row">
+        <div class="issue-loc"><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/package/Dockerfile.installer#L1"><code>package/Dockerfile.installer:1</code></a></div>
+        <div class="issue-desc"><code>registry.suse.com/bci/bci-base:15.7</code>.</div>
+      </div>
+    </div>
+    <p>These five FROMs land in the production image. Pin to <code>:tag@sha256:&lt;digest&gt;</code> and let Renovate update the digest.</p>
+    <p>Test-fixture Dockerfiles (lower priority; isolated from production):</p>
+    <ul>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/tests/scripts/custodian/Dockerfile#L1"><code>tests/scripts/custodian/Dockerfile:1</code></a> — <code>ubuntu:24.04</code>.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/tests/validation/Dockerfile.rke#L1"><code>tests/validation/Dockerfile.rke:1</code></a> — <code>python:3.11</code>.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/tests/validation/Dockerfile.v3api#L1"><code>tests/validation/Dockerfile.v3api:1</code></a> — <code>python:3.11</code>.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/tests/validation/tests/Dockerfiles/testcontainer/Dockerfile#L1"><code>tests/validation/tests/Dockerfiles/testcontainer/Dockerfile:1</code></a> — <code>nginx</code>.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/tests/validation/tests/Dockerfiles/unprivileged-testcontainer/Dockerfile#L1"><code>tests/validation/tests/Dockerfiles/unprivileged-testcontainer/Dockerfile:1</code></a> — <code>nginxinc/nginx-unprivileged</code>.</li>
+      <li><code>tests/validation/tests/Dockerfiles/windows/{metrics,nginx,testcontainer}/Dockerfile</code> — <code>mcr.microsoft.com/windows/servercore:$SERVERCORE</code>.</li>
+    </ul>
+    <p>Test-fixture Kubernetes manifests (largely 6+ year old image refs):</p>
+    <ul>
+      <li><code>cleanup/{binding-clean,user-cluster}.{yaml,yml}</code> — <code>agent_image</code> placeholder, sed-replaced at runtime by <code>cleanup/binding-clean.sh</code> (the same script that fetches its YAML from <code>main</code> — see top tier).</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/pkg/crds/yaml_test/pod_yaml/pod.yaml#L11"><code>pkg/crds/yaml_test/pod_yaml/pod.yaml:11</code></a> — <code>nginx:1.14.2</code> (test fixture).</li>
+      <li><code>tests/validation/tests/kubernetes_conformance/resources/k8s_ymls/sonobuoy-conformance.yaml:95,113,156</code> — old <code>gcr.io/heptio-images/...</code> images.</li>
+      <li><code>tests/validation/tests/rke/resources/k8s_ymls/*.yml</code> — <code>nginx</code>, <code>redis</code>, <code>ranchertest/mytestcontainer</code>, <code>sangeetha/mytestcontainer</code>, ancient <code>gcr.io/google_containers/kubernetes-dashboard-*</code> tags.</li>
+      <li><code>tests/validation/tests/v3_api/resource/istio/bookinfo.yaml:52,94,136,161,186,228</code> — <code>istio/examples-bookinfo-*-v{1,2,3}:1.13.0</code>.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/tests/validation/tests/v3_api/resource/istio/nginx-custom-sidecar.yaml#L23"><code>tests/validation/tests/v3_api/resource/istio/nginx-custom-sidecar.yaml:23</code></a> — <code>nginx</code>.</li>
+    </ul>
+    <p><code>chart/templates/{deployment,post-delete-hook-job,pre-upgrade-hook-job}.yaml</code> use Helm-templated <code>image:</code> values (<code>{{ ... }}</code>) — pinning lives in the chart&#39;s <code>values.yaml</code> and is out of scope here, but worth a follow-up that the rendered defaults carry digests.</p>
+    <p><code>package/Dockerfile</code> lines 26-33 use <code>FROM ${GODEP_&lt;NAME&gt;}</code> argref bases — pinning lives in the caller&#39;s build args (the GHA build matrix). Verify the caller passes digest-pinned refs.</p>
+    </div>
+    <div class="card card-critical">
+    <h3 id="github-actions-workflow-token-permissions">GitHub Actions — workflow token permissions <a href="#github-actions-workflow-token-permissions" class="pilcrow">&#182;</a></h3>
+    <ul>
+      <li><code>.github/workflows/promote-to-stable.yml</code> is missing a top-level <code>permissions:</code> block. Without one the workflow inherits the repo default. Add a top-level <code>permissions: read-all</code> and grant the narrowest <code>write</code> per job that needs it.</li>
+      <li>37 <code>id-token: write</code> / <code>contents: write</code> declarations across 13 workflows. <code>id-token: write</code> is needed for OIDC-based cosign signing in <code>release.yml</code>, <code>rcs-release.yml</code>, <code>hotfix-release.yml</code>, <code>promote-to-stable.yml</code>, <code>push.yml</code>, <code>fossa.yml</code>, <code>renovate-vault.yml</code> — that&#39;s the legitimate use case. The <code>contents: write</code> declarations in <code>ci-testing-create-pr.yml</code>, <code>ci-testing-restart-ci.yml</code>, <code>go-get.yml</code>, <code>system-agent-upgrade.yml</code>, <code>updatecli.yml</code>, <a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/.github/workflows/release.yml#L247"><code>release.yml:247</code></a>, <a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/.github/workflows/hotfix-release.yml#L184"><code>hotfix-release.yml:184</code></a>, <a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/.github/workflows/promote-to-stable.yml#L77"><code>promote-to-stable.yml:77</code></a> are needed to push branches/tags. Audit each: confirm the <code>id-token: write</code> is scoped to the signing step&#39;s job (not the workflow root), and that the <code>contents: write</code> job does not also check out untrusted PR refs.</li>
+    </ul>
+    </div>
+    <div class="card card-critical">
+    <h3 id="python-requirements-txt-versions-pinned-no-digests-53-lines">Python `requirements*.txt` — versions pinned, no digests (53 lines) <a href="#python-requirements-txt-versions-pinned-no-digests-53-lines" class="pilcrow">&#182;</a></h3>
+    <ul>
+      <li><code>tests/integration/requirements.txt</code>, <code>tests/validation/requirements.txt</code>, <code>tests/validation/requirements_v3api.txt</code>. The first line of <code>tests/integration/requirements.txt</code> (<code>git+https://github.com/rancher/client-python.git@1ecfc3e6...</code>) is properly SHA-pinned. The other 52 lines specify versions without <code>--hash=sha256:...</code>. These feed test images, not the rancher payload — advisory.</li>
+    </ul>
+    <p>Run <code>pip-compile --generate-hashes</code> (pip-tools) on each <code>requirements*.txt</code> to add digests; Renovate&#39;s <code>pip_requirements</code> manager keeps them updated.</p>
+    </div>
+    <div class="card card-critical">
+    <h3 id="node-tests-testdata-uiext-plugin-package-json">Node — `tests/testdata/uiext/plugin/package.json` <a href="#node-tests-testdata-uiext-plugin-package-json" class="pilcrow">&#182;</a></h3>
+    <p>The file declares no <code>dependencies</code> / <code>devDependencies</code>, so a missing lockfile is harmless. Advisory only.</p>
+    </div>
+    <div class="card card-critical">
+    <h3 id="insecure-transport-advisory">Insecure transport (advisory) <a href="#insecure-transport-advisory" class="pilcrow">&#182;</a></h3>
+    <ul>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/cleanup/binding-clean.sh#L41"><code>cleanup/binding-clean.sh:41</code></a>, <a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/cleanup/user-cluster.sh#L62"><code>cleanup/user-cluster.sh:62</code></a> — <code>curl --insecure</code> against <code>raw.githubusercontent.com</code>. Drop the flag.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/cmd/agent/main.go#L190"><code>cmd/agent/main.go:190</code></a> — <code>InsecureSkipVerify: true</code> in the agent&#39;s TLS config. Compile-time on/off depending on context — confirm this isn&#39;t on the path that talks to the management server.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/package/run.sh#L89"><code>package/run.sh:89</code></a> — <code>curl --insecure</code> health probe. The probe-target URL is internal; advisory.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/package/run.sh#L227"><code>package/run.sh:227</code></a> — <code>curl --insecure -s -fL $CATTLE_SERVER/v3/settings/cacerts</code>. The whole point of this call is to download the CA bundle the rest of <code>run.sh</code> will then trust, so TLS verification can&#39;t yet succeed. Document it explicitly with a comment so future readers don&#39;t ratchet the verification on without thinking.</li>
+      <li><a href="https://github.com/rancher/rancher/blob/4ae6ee5ee41058fd2d927d1be4b3dffa7682e7d1/tests/scripts/final_rc_checks/final_rc_checks.py#L32"><code>tests/scripts/final_rc_checks/final_rc_checks.py:32</code></a> — <code>requests.get(..., verify=False)</code>. Test script; advisory.</li>
+    </ul>
+    </div>
+    <div class="card card-critical">
+    <h3 id="generic-manager-files-advisory">Generic-manager files (advisory) <a href="#generic-manager-files-advisory" class="pilcrow">&#182;</a></h3>
+    <ul>
+      <li>14 <code>Jenkinsfile*</code> plus 2 <code>fleet.yaml</code> files have no lockfile-equivalent the scan can verify. They embed shell commands (Jenkinsfile pipelines) and Fleet definitions whose actual byte verification lives in the consuming agent — flag that any image references inside should themselves be digest-pinned.</li>
+    </ul>
+    </div>
+    <hr>
+    <h2 id="retro-dependency-types-not-explicitly-covered">Retro: dependency types not explicitly covered <a href="#retro-dependency-types-not-explicitly-covered" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <p>Three classes of finding the script either misclassified or surfaced without enough context to act on directly:</p>
+    <ol>
+      <li><em></em><code>url_in_source</code> matches inside <code>LABEL</code> values are false positives.<em></em></li>
+    </ol>
+    <ul>
+      <li><strong>What was seen.</strong> <code>package/Dockerfile:530, 589</code> — <code>io.artifacthub.package.readme-url</code> labels containing <code>https://raw.githubusercontent.com/rancher/rancher/${VERSION}/README.md</code>.</li>
+      <li><strong>Why current rules missed it.</strong> The <code>self_fetch_unpinned</code> URL detector treats any non-SHA-ref URL pointing at <code>meta.remotes</code> as a build-time fetch. LABEL-internal URLs are metadata published with the image; they&#39;re never fetched at build.</li>
+      <li><strong>Proposed change.</strong> In <code>inventory.py</code>, when the URL line begins with <code>LABEL</code> (or sits inside a multi-line LABEL block), classify the finding under a new <code>image_metadata_urls</code> advisory bucket instead of <code>self_fetch_unpinned</code>.</li>
+    </ul>
+    <ol>
+      <li><em></em><code>language_source_fetches</code> includes <code>http.NewRequest</code> test constructors.<em></em></li>
+    </ol>
+    <ul>
+      <li><strong>What was seen.</strong> <code>pkg/capr/installer/server_test.go:40, 93</code> — <code>req, err := http.NewRequest(http.MethodGet, tt.args.path, nil)</code>. This is unit-test boilerplate against a synthetic test path, not an HTTP fetch.</li>
+      <li><strong>Why current rules missed it.</strong> The Go <code>http.NewRequest</code> primitive is on the language-fetch list, but <code>*_test.go</code> files should be excluded — tests that <em>actually</em> fetch from the network at build/install time are vanishingly rare.</li>
+      <li><strong>Proposed change.</strong> In <code>inventory.py</code>&#39;s Go scanner, exclude files whose name ends in <code>_test.go</code> from the <code>language_source_fetches</code> walk. Apply the same filter in language-specific patterns (Python <code>test_*.py</code> / <code>*_test.py</code>, Node <code>*.test.{ts,js}</code>).</li>
+    </ul>
+    <ol>
+      <li><em></em>Custom <code>*_CHECKSUM_*</code> ENV-constant pattern is the rancher-shell idiom; reusing it in test scripts would let one source of truth flow through the whole repo.<em></em></li>
+    </ol>
+    <ul>
+      <li><strong>What was seen.</strong> <code>package/Dockerfile</code> has <code>${CATTLE_MACHINE_CHECKSUM_&lt;arch&gt;}</code>, <code>${CATTLE_SYSTEM_AGENT_CHECKSUM_&lt;arch&gt;}</code>, <code>${KUBECTL_CHECKSUM_&lt;arch&gt;}</code>, <code>${TINI_CHECKSUM_&lt;arch&gt;}</code> constants verified with <code>sha256sum -c</code>. Test scripts (<code>scripts/gha/tests</code>, <code>scripts/test</code>, <code>scripts/provisioning-tests</code>, <code>tests/validation/Dockerfile.{rke,v3api}</code>, <code>Dockerfile.runtime</code>) re-download the same binaries without verifying.</li>
+      <li><strong>Why current rules missed it.</strong> The scan correctly classified each script&#39;s curl as unverified, but it didn&#39;t notice that <em>the same artefact</em> was verified elsewhere in the repo. Pointing that out would tee up a one-line fix instead of a &quot;go research what the right checksum is&quot; task.</li>
+      <li><strong>Proposed change.</strong> In <code>inventory.py</code>, after classifying inline-download candidates, walk the <code>*_CHECKSUM_*</code> / <code>*_HASH_*</code> / <code>*_SHA256_*</code> ENV / shell-variable assignments across the repo and build a (URL-template → checksum-name) index. When an unverified candidate&#39;s URL template matches a verified one elsewhere, surface the cross-reference in <code>inventory.md</code> so the report can suggest &quot;reuse <code>${X_CHECKSUM_*}</code> already defined at <code>&lt;file:line&gt;</code>&quot;.</li>
+    </ul>
+    </div>
+  </main>
+  <script>window.Prism = window.Prism || {}; Prism.manual = true;</script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-go.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-diff.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-json.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-typescript.min.js"></script>
+  <script>
+/* Deep Review — Prism initialization and line-number wrapping.
+ * Inlined into each generated HTML file by the beautify-review skill.
+ * Runs synchronously at the end of <body> — no event listeners.
+ *
+ * Prerequisite: a preceding <script> must set Prism.manual = true
+ * before the Prism core <script> loads.
+ */
+
+Prism.highlightAll();
+
+document.querySelectorAll('pre[data-start]').forEach(function(pre) {
+  var startLine = parseInt(pre.getAttribute('data-start'), 10) || 1;
+  var hlAttr = pre.getAttribute('data-line') || '';
+
+  /* Parse data-line into a Set of line numbers to highlight.
+   * Accepts comma-separated values: "75,76,77" or ranges: "75-84". */
+  var hlLines = new Set();
+  hlAttr.split(',').forEach(function(part) {
+    part = part.trim();
+    if (!part) return;
+    var m = part.match(/^(\d+)-(\d+)$/);
+    if (m) {
+      for (var i = parseInt(m[1], 10); i <= parseInt(m[2], 10); i++) hlLines.add(i);
+    } else {
+      hlLines.add(parseInt(part, 10));
+    }
+  });
+
+  var code = pre.querySelector('code');
+  if (!code) return;
+
+  var html = code.innerHTML;
+  var lines = html.split('\n');
+  /* Strip a trailing empty line that Prism sometimes leaves. */
+  if (lines.length > 0 && lines[lines.length - 1].trim() === '') lines.pop();
+
+  var wrapped = lines.map(function(line, idx) {
+    var lineNum = startLine + idx;
+    var cls = 'code-line' + (hlLines.has(lineNum) ? ' line-hl' : '');
+    return '<span class="' + cls + '">' + line + '</span>';
+  });
+
+  /* Join with '' (empty string) — NOT '\n'.
+   * Inside <pre>, newlines are literal whitespace. Since .code-line uses
+   * display: block, joining with '\n' produces double line spacing. */
+  code.innerHTML = wrapped.join('');
+  pre.style.counterReset = 'line ' + (startLine - 1);
+});
+
+/* GitHub reference tooltips — show title and state on hover for #N links.
+ * Links must have class="gh-ref" and data-title set by the generator. */
+document.querySelectorAll('a.gh-ref[data-title]').forEach(function(link) {
+  var tip = null;
+
+  link.addEventListener('mouseenter', function() {
+    if (tip) return;
+    tip = document.createElement('div');
+    tip.className = 'gh-tooltip';
+
+    var state = link.getAttribute('data-state') || '';
+    var type = link.getAttribute('data-type') || 'issue';
+    var label = state.charAt(0).toUpperCase() + state.slice(1).toLowerCase();
+
+    var pill = document.createElement('span');
+    pill.className = 'gh-tooltip-state gh-state-' + state;
+    pill.textContent = label + (type === 'pr' ? ' PR' : '');
+
+    var title = document.createElement('span');
+    title.className = 'gh-tooltip-title';
+    title.textContent = link.getAttribute('data-title');
+
+    tip.appendChild(pill);
+    tip.appendChild(title);
+    document.body.appendChild(tip);
+
+    var rect = link.getBoundingClientRect();
+    var tw = tip.offsetWidth;
+    var th = tip.offsetHeight;
+    var left = rect.left + window.scrollX;
+    var top = rect.top + window.scrollY - th - 8;
+
+    if (left + tw > window.innerWidth - 12) left = window.innerWidth - tw - 12;
+    if (left < 4) left = 4;
+    if (top < window.scrollY + 4) top = rect.bottom + window.scrollY + 8;
+
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+    tip.style.opacity = '1';
+  });
+
+  link.addEventListener('mouseleave', function() {
+    if (tip) { tip.remove(); tip = null; }
+  });
+});
+
+  </script>
+</body>
+</html>
